@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Electricity Price Predictor ⚡</title>
+  <style>
+    body { font-family: Arial; background: #f1f1f1; text-align: center; padding: 50px; }
+    form { background: white; padding: 20px; border-radius: 10px; display: inline-block; }
+    input { margin: 8px; padding: 8px; width: 200px; }
+    button { padding: 10px 20px; background: #4CAF50; color: white; border: none; border-radius: 5px; }
+    .result { font-size: 20px; margin-top: 20px; color: blue; }
+  </style>
+</head>
+<body>
+  <h1>⚡ Electricity Price Prediction ⚡</h1>
+  <form method="POST">
+    {% csrf_token %}
+    <input type="text" name="temperature" placeholder="Temperature (°C)" required><br>
+    <input type="text" name="demand" placeholder="Demand (MW)" required><br>
+    <input type="text" name="fuel_cost" placeholder="Fuel Cost ($/unit)" required><br>
+    <input type="text" name="hour" placeholder="Hour (0-23)" required><br>
+    <button type="submit">Predict Price</button>
+  </form>
+
+  {% if result %}
+  <div class="result">
+  💰 Predicted Price: <strong style="color:green;">₹{{ result }}</strong> /MWh
+</div>
+  {% endif %}
+</body>
+</html>
